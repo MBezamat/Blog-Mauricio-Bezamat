@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Por qué abrí este blog — Mauricio Bezamat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Por qué abrí mauriciobezamat.com: escribir para pensar mejor, documentar el proceso y aprender con claridad." />
+  <link rel="icon" type="image/png" href="../logo.png" />
+
+  <style>
+    :root{
+      --bg: #0A0E14;
+      --card:#111418;
+      --gold:#D4AF37;
+      --text:#F5F5F5;
+      --muted:#A3A3A3;
+      --border: rgba(212,175,55,.22);
+      --border2: rgba(245,245,245,.08);
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.65;
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10,14,20,.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 1rem;
+    }
+    .brand{
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: .95rem;
+      white-space: nowrap;
+    }
+    .brand span{ color: var(--gold); }
+    .nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a{
+      font-size: .95rem;
+      opacity: .85;
+      transition: opacity .15s ease, color .15s ease;
+    }
+    .nav a:hover{ opacity: 1; color: var(--gold); }
+
+    /* Layout */
+    .container{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 3.5rem;
+    }
+
+    .breadcrumb{
+      display:inline-flex;
+      gap:.6rem;
+      align-items:center;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 1.25rem;
+    }
+    .breadcrumb a{ color: var(--gold); opacity:.95; }
+    .breadcrumb a:hover{ filter: brightness(1.08); }
+
+    .article{
+      background: rgba(17,20,24,.78);
+      border: 1px solid rgba(212,175,55,.18);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    }
+
+    .meta{
+      color: var(--muted);
+      font-size: .92rem;
+      margin: 0 0 .85rem;
+      letter-spacing:.01em;
+    }
+
+    h1{
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing:-0.02em;
+    }
+
+    .lead{
+      color: #d6d6d6;
+      font-size: 1.08rem;
+      margin: 0 0 1.6rem;
+      line-height: 1.75;
+    }
+
+    h2{
+      margin: 2rem 0 .75rem;
+      color: var(--gold);
+      letter-spacing:-0.01em;
+      font-size: 1.45rem;
+    }
+
+    p{
+      margin: 0 0 1.05rem;
+      color: #e6e6e6;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(245,245,245,.08);
+      margin: 1.75rem 0;
+    }
+
+    .callout{
+      border: 1px solid rgba(212,175,55,.22);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding: 1.05rem 1.1rem;
+      margin: 1.25rem 0;
+      color: #e8e8e8;
+    }
+    .callout strong{ color: var(--gold); }
+
+    .footer-article{
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: .95rem;
+      border-top: 1px solid rgba(245,245,245,.08);
+      padding-top: 1.25rem;
+    }
+
+    footer{
+      padding: 2.25rem 1rem;
+      text-align:center;
+      border-top: 1px solid rgba(212,175,55,.14);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 520px){
+      .nav{ padding: .9rem 1rem; }
+      .article{ padding: 1.35rem; }
+      .container{ padding-top: 2.25rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Mauricio <span>Bezamat</span></div>
+      <ul>
+        <li><a href="../index.html#articulos">Artículos</a></li>
+        <li><a href="../index.html#hilos">Hilos X</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html#articulos">← Volver</a>
+      <span>·</span>
+      <span>Artículo</span>
+    </div>
+
+    <article class="article">
+      <p class="meta">Septiembre 2026 · Personal / Crypto</p>
+      <h1>Por qué abrí este blog</h1>
+
+      <p class="lead">
+        Este blog nace por una razón simple: escribir para pensar mejor.
+        No para enseñar como experto, ni para prometer resultados. Para aprender y desarrollar poco a poco una marca personal donde se documente mi progreso.
+      </p>
+
+      <h2>El problema que me llevó a escribir</h2>
+      <p>
+        A veces el costo no es solo perder plata. Es perder claridad: entrar por ansiedad, cambiar de idea
+    cada día, y repetir errores porque nunca los dejé escritos.
+      </p>
+      <p>
+        Cuando hay demasiado ruido, tomo decisiones apuradas, sigo narrativas sin entenderlas y repito errores.
+        Lo peor: no siempre sé por qué hice lo que hice.
+      </p>
+
+      <h2>Escribir como herramienta, no como vitrina</h2>
+      <p>
+        Abrí este blog para documentar el proceso, no para mostrar resultados.
+        Escribir me obliga a ordenar ideas, justificar decisiones, reconocer errores y detectar patrones.
+      </p>
+      <p>
+        Si no puedo explicarlo con palabras simples, probablemente no lo entiendo.
+      </p>
+
+      <h2>Qué voy a documentar aquí</h2>
+      <p>Este blog va a girar en torno a tres ejes principales:</p>
+
+      <div class="callout">
+        <strong>1) DeFi (mientras lo aprendo)</strong><br>
+        Protocolos, conceptos, riesgos y estrategias simples. Aprendizaje desde cero, sin asumir conocimiento previo.
+      </div>
+
+      <div class="callout">
+        <strong>2) Airdrops Y Holding</strong><br>
+        Cómo evaluar oportunidades, qué vale la pena y qué no, costos reales, tiempo invertido... Análisis de Altcoins, ya tengo mi portafolio, 
+        que agregar y que no.
+      </div>
+
+      <div class="callout">
+        <strong>3) Análisis técnico y toma de decisiones</strong><br>
+        Estoy leyendo <em>Análisis Técnico de los Mercados Financieros</em> y publicaré lo que voy aprendiendo:
+        ideas clave, dudas y cómo lo aplico (si corresponde) en la práctica.
+      </div>
+
+      <h2>No busco perfección, busco constancia</h2>
+      <p>
+        Este blog no va a tener predicciones perfectas ni “señales”.
+        Va a tener errores documentados, decisiones explicadas y aprendizajes reales.
+      </p>
+
+      <h2>Nota final</h2>
+      <p>
+        Nada de lo que se publica aquí es consejo financiero. Es un registro personal, público y honesto del proceso.
+      </p>
+
+      <div class="footer-article">
+        <p><strong>Mauricio Bezamat</strong> · Crypto · DeFi · Personal Growth</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Mauricio Bezamat — Crypto Insights & Personal Growth
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

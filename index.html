@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mauricio Bezamat — Crypto Insights & Personal Growth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mauricio Bezamat. Crypto, DeFi y crecimiento personal. Artículos y hilos desde la experiencia real." />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <style>
+    /* ---------- CONTACTO ---------- */
+.contact-grid{
+  display:grid;
+  gap:1.25rem;
+  margin-top: 1.25rem;
+}
+@media(min-width: 900px){
+  .contact-grid{ grid-template-columns: 1fr 1fr; }
+}
+
+.contact-card{
+  background: rgba(17,20,24,.78);
+  border: 1px solid rgba(212,175,55,.18);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.contact-card h3{
+  margin: 0 0 .6rem;
+  font-size: 1.15rem;
+}
+
+.contact-text{
+  margin: 0 0 1.1rem;
+  color: #d8d8d8;
+  line-height: 1.6;
+}
+
+.contact-list{
+  display:grid;
+  gap:.75rem;
+}
+
+.contact-item{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245,245,245,.08);
+  background: rgba(255,255,255,.03);
+  transition: .15s;
+}
+.contact-item:hover{
+  border-color: rgba(212,175,55,.28);
+  transform: translateY(-1px);
+}
+
+.contact-label{
+  color: var(--muted);
+  font-size: .85rem;
+}
+.contact-value{
+  color: var(--gold);
+  font-weight: 650;
+  font-size: .95rem;
+}
+
+.contact-actions{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin-top: .25rem;
+}
+
+.contact-note{
+  margin: .9rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+    :root{
+      --bg: #0A0E14;
+      --bg2:#0c121c;
+      --card:#111418;
+      --gold:#D4AF37;
+      --text:#F5F5F5;
+      --muted:#A3A3A3;
+      --border: rgba(212,175,55,.22);
+      --border2: rgba(245,245,245,.08);
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.55;
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    /* ---------- HEADER ---------- */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10,14,20,.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 1rem;
+    }
+    .brand{
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: .95rem;
+      white-space: nowrap;
+    }
+    .brand span{ color: var(--gold); }
+    .nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a{
+      font-size: .95rem;
+      opacity: .85;
+      transition: opacity .15s ease, color .15s ease;
+    }
+    .nav a:hover{ opacity: 1; color: var(--gold); }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      padding: 5.25rem 1.25rem 4rem;
+      background:
+        radial-gradient(circle at top left, rgba(212,175,55,.14), transparent 45%),
+        radial-gradient(circle at 30% 10%, rgba(120,80,255,.10), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(212,175,55,.08), transparent 50%),
+        linear-gradient(to bottom, #070a10, #0A0E14 55%, #000 92%);
+      border-bottom: 1px solid rgba(212,175,55,.12);
+    }
+    .hero-inner{
+      max-width: 1100px;
+      margin: 0 auto;
+      display:grid;
+      gap: 2rem;
+      align-items:center;
+    }
+    @media (min-width: 920px){
+      .hero-inner{
+        grid-template-columns: 1.15fr .85fr;
+      }
+    }
+
+    /* Logo integrado (no “pegado”) */
+    .logo-wrap{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 1.1rem 1.15rem;
+      border-radius: 22px;
+      border: 1px solid rgba(212,175,55,.18);
+      background: rgba(17,20,24,.32);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      width: fit-content;
+      max-width: 100%;
+      margin-bottom: 1.25rem;
+    }
+    .logo-img{
+      width: min(520px, 92vw);
+      max-width: 520px;
+      height: auto;
+      display:block;
+
+      /* Esto ayuda MUCHO a que no se note “pegado” si el PNG trae bordes raros */
+      filter: drop-shadow(0 22px 55px rgba(0,0,0,.45));
+      /* máscara suave para fundir bordes */
+      -webkit-mask-image: radial-gradient(closest-side, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 100%);
+      mask-image: radial-gradient(closest-side, rgba(0,0,0,1) 88%, rgba(0,0,0,0) 100%);
+    }
+
+    .pill{
+      display:inline-block;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      padding: .35rem .85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,.35);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      margin-bottom: .95rem;
+    }
+    h1{
+      margin: 0 0 .75rem;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      letter-spacing: -0.02em;
+    }
+    .hero p{
+      margin: 0 0 1.5rem;
+      color: #d7d7d7;
+      max-width: 62ch;
+      font-size: 1rem;
+    }
+
+    .cta{
+      display:flex;
+      gap: .9rem;
+      flex-wrap: wrap;
+      margin-top: .5rem;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: .85rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: .95rem;
+      border: 1px solid transparent;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn.primary{
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+    .btn.primary:hover{
+      background: #E0C45C;
+      border-color: #E0C45C;
+      transform: translateY(-1px);
+    }
+    .btn.secondary{
+      background: transparent;
+      border-color: rgba(212,175,55,.55);
+      color: var(--gold);
+    }
+    .btn.secondary:hover{
+      background: rgba(212,175,55,.10);
+      transform: translateY(-1px);
+    }
+
+    /* Tarjeta lateral */
+    .side-card{
+      background: rgba(17,20,24,.60);
+      border: 1px solid rgba(212,175,55,.18);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .side-card small{
+      display:block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .72rem;
+      margin-bottom: .9rem;
+    }
+    .kv{
+      display:flex;
+      justify-content:space-between;
+      gap: 1rem;
+      padding: .55rem 0;
+      border-bottom: 1px solid var(--border2);
+      font-size: .95rem;
+    }
+    .kv:last-child{ border-bottom:none; }
+    .kv .k{ color: var(--muted); }
+    .kv .v{ color: var(--gold); font-weight: 650; }
+
+    /* ---------- SECCIONES ---------- */
+    section{
+      padding: 4.25rem 1.25rem;
+    }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h2{
+      margin: 0 0 .65rem;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+    .subtitle{
+      margin: 0 0 2rem;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: .98rem;
+    }
+
+    .grid{
+      display:grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 900px){
+      .grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+
+    .card{
+      background: rgba(17,20,24,.78);
+      border: 1px solid rgba(212,175,55,.18);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+      transition: transform .15s ease, border-color .15s ease;
+      min-height: 190px;
+      display:flex;
+      flex-direction:column;
+      gap: .65rem;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(212,175,55,.30);
+    }
+    .card h3{
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .meta{
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .card p{
+      margin: 0;
+      color: #d8d8d8;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    .tag{
+      margin-top: auto;
+      border-top: 1px solid var(--border2);
+      padding-top: .75rem;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap: 1rem;
+    }
+    .cta-link{
+      color: var(--gold);
+      font-weight: 650;
+      font-size: .92rem;
+      margin-top: .2rem;
+      display:inline-flex;
+      gap: .5rem;
+      align-items:center;
+      width: fit-content;
+    }
+    .cta-link:hover{ filter: brightness(1.08); }
+
+    /* ---------- FOOTER ---------- */
+    footer{
+      padding: 2.25rem 1rem;
+      text-align:center;
+      border-top: 1px solid rgba(212,175,55,.14);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* ---------- Small responsive ---------- */
+    @media (max-width: 520px){
+      .nav{ padding: .9rem 1rem; }
+      .hero{ padding-top: 4.5rem; }
+    }
+/* ---------- MANIFIESTO (reemplazo de Snapshot) ---------- */
+.manifesto{
+  background: rgba(17,20,24,.55);
+  border: 1px solid rgba(212,175,55,.22);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.6rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.manifesto small{
+  display:block;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .72rem;
+  margin-bottom: .85rem;
+}
+
+.manifesto p{
+  margin: 0 0 .9rem;
+  font-size: .98rem;
+  line-height: 1.6;
+  color: #e5e5e5;
+}
+
+.manifesto p.muted{
+  color: var(--muted);
+  margin-bottom: 0;
+}
+/* ---------- TITULAR EDITORIAL HOME ---------- */
+.editorial-title{
+  margin: 0 0 .75rem;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.editorial-text{
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e6e6e6;
+}
+/* --- HERO EDITORIAL ANCHO (2 columnas) --- */
+.hero-editorial{
+  padding: 3.5rem 1.25rem 4.25rem;
+}
+
+.hero-editorial-grid{
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px){
+  .hero-editorial-grid{
+    grid-template-columns: 1.2fr .8fr;
+    gap: 2.5rem;
+  }
+}
+
+.hero-editorial-title{
+  margin: .8rem 0 1.1rem;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero-editorial-text{
+  margin: 0 0 1.9rem;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: #d6d6d6;
+  max-width: 70ch; /* más ancho y “horizontal” */
+}
+
+.hero-editorial-cta{
+  display:flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Panel derecho */
+.hero-editorial-right{
+  display:grid;
+  gap: 1rem;
+}
+
+.mini-card{
+  background: rgba(17,20,24,.55);
+  border: 1px solid rgba(212,175,55,.18);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  backdrop-filter: blur(10px);
+}
+
+.mini-card small{
+  display:block;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .72rem;
+  margin-bottom: .85rem;
+}
+
+.mini-card ul{
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #d7d7d7;
+  line-height: 1.7;
+}
+
+.chips{
+  display:flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.chip{
+  border: 1px solid rgba(212,175,55,.35);
+  color: var(--gold);
+  font-size: .82rem;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.03);
+}
+/* --- Hero en 2 columnas arriba + mensaje abajo (lo que quieres) --- */
+
+/* Desktop: logo a la izquierda, nota del autor a la derecha */
+@media (min-width: 920px){
+  .hero-inner{
+    align-items: start; /* arriba, no centrado */
+  }
+}
+
+/* Mensaje principal debajo, a todo el ancho */
+.hero-message{
+  grid-column: 1 / -1;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(212,175,55,.14);
+}
+
+/* Título grande, más horizontal */
+.hero-message-title{
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 26ch; /* evita que quede “alto” y lo hace más horizontal */
+}
+
+/* Texto ancho */
+.hero-message-text{
+  margin: 0 0 1.9rem;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: #d6d6d6;
+  max-width: 85ch;
+}
+/* ---------- CONTACTO ---------- */
+.contact-grid{
+  display:grid;
+  gap:1.25rem;
+  margin-top: 1.25rem;
+}
+@media(min-width: 900px){
+  .contact-grid{
+    grid-template-columns: 1fr 1fr;
+    align-items:start;
+  }
+}
+
+.contact-card{
+  background: rgba(17,20,24,.78);
+  border: 1px solid rgba(212,175,55,.18);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.contact-card h3{
+  margin: 0 0 .6rem;
+  font-size: 1.15rem;
+}
+
+.contact-text{
+  margin: 0 0 1.1rem;
+  color: #d8d8d8;
+  line-height: 1.6;
+}
+
+.contact-list{
+  display:grid;
+  gap:.75rem;
+}
+
+.contact-item{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245,245,245,.08);
+  background: rgba(255,255,255,.03);
+  transition: .15s;
+}
+.contact-item:hover{
+  border-color: rgba(212,175,55,.28);
+  transform: translateY(-1px);
+}
+
+.contact-label{
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .02em;
+}
+.contact-value{
+  color: var(--gold);
+  font-weight: 650;
+  font-size: .95rem;
+}
+
+/* Form */
+.contact-form{
+  display:grid;
+  gap:.9rem;
+}
+
+.field{
+  display:grid;
+  gap:.4rem;
+}
+
+.field span{
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.field input,
+.field textarea{
+  width: 100%;
+  padding: .85rem .95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245,245,245,.08);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus{
+  border-color: rgba(212,175,55,.45);
+  box-shadow: 0 0 0 4px rgba(212,175,55,.10);
+}
+
+.contact-note{
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Mauricio <span>Bezamat</span></div>
+      <ul>
+        <li><a href="#articulos">Artículos</a></li>
+        <li><a href="#hilos">X</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- INICIO -->
+  <main>
+   <section class="hero" id="inicio">
+  <div class="hero-inner">
+    <!-- BLOQUE SUPERIOR: Marca + Nota -->
+    <div class="hero-top">
+      <div class="logo-wrap">
+        <img class="logo-img" src="logo.png" alt="Mauricio Bezamat — Logo" />
+      </div>
+
+      <div class="pill">Crypto · DeFi · Personal Growth</div>
+    </div>
+
+    <!-- Nota del autor (queda arriba, al costado en desktop) -->
+    <aside class="manifesto">
+      <small>Nota del autor</small>
+      <p>
+        Escribo para pensar mejor.<br>
+        Invierto con foco en el largo plazo.<br>
+        Documento el proceso, no solo los resultados.
+      </p>
+      <p class="muted">
+        Este espacio es para reducir ruido, ganar claridad y tomar mejores decisiones en crypto y en la vida.
+      </p>
+    </aside>
+
+    <!-- BLOQUE INFERIOR: Mensaje principal -->
+    
+
+
+
+      <div class="cta">
+        <a class="btn primary" href="#articulos">Leer artículos</a>
+        <a class="btn secondary" href="#hilos">Ver hilos en X</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- QUÉ ENCONTRARÁS AQUÍ -->
+    <section>
+      <div class="container">
+        <h2>Qué encontrarás aquí</h2>
+        <p class="subtitle">
+          Tres pilares simples. Este sitio es mi registro público y mi forma de pensar mejor.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Crypto & DeFi</h3>
+            <p>Aprendizajes reales, errores y marcos mentales para decidir con más claridad.</p>
+            <div class="tag">
+              <span>Pilar</span><span>01</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Crecimiento personal</h3>
+            <p>Disciplina, hábitos y sistemas para mejorar decisiones dentro y fuera de crypto.</p>
+            <div class="tag">
+              <span>Pilar</span><span>02</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Proceso real</h3>
+            <p>No teorías perfectas. Documentación honesta del camino, paso a paso.</p>
+            <div class="tag">
+              <span>Pilar</span><span>03</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÚLTIMOS ARTÍCULOS -->
+    <section id="articulos">
+      <div class="container">
+        <h2>Últimos artículos</h2>
+        <p class="subtitle">
+          Textos largos y ordenados. Para publicar: duplica una tarjeta y cambia título/resumen/fecha/link.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Por qué abri este blog</h3>
+            <div class="meta">03/01/2026 · Categoría</div>
+            <p>Este blog no va a tener predicciones perfectas ni “señales”. Va a tener errores documentados, decisiones explicadas y aprendizajes reales.</p>
+            <a class="cta-link" href="articulos/por-que-abri-este-blog.html">Leer →</a>
+            <div class="tag">
+              <span>Artículo</span><span>A01</span>
+            </div>
+          </article>
+
+         <article class="card">
+  <h3>Capítulo 1: ¿Qué es el análisis técnico?</h3>
+  <div class="meta">Libro · Análisis Técnico</div>
+  <p>
+    Primeros conceptos del análisis técnico y por qué decidí empezar a estudiarlo
+    y documentar el proceso.
+  </p>
+  <a class="cta-link" href="articulos/capitulo-1-analisis-tecnico.html">Leer →</a>
+  <div class="tag">
+    <span>Libro</span><span>01</span>
+  </div>
+</article>
+
+
+          <article class="card">
+            <h3>Título del artículo</h3>
+            <div class="meta">Fecha · Categoría</div>
+            <p>Resumen corto (2–3 líneas). Esta sección será tu biblioteca.</p>
+            <a class="cta-link" href="#">Leer →</a>
+            <div class="tag">
+              <span>Artículo</span><span>A03</span>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- HILOS EN X -->
+    <section id="hilos">
+      <div class="container">
+        <h2>Hilos en X</h2>
+        <p class="subtitle">
+          Hilos donde comparto ideas y aprendizajes. 
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Análisis técnico de los mercados financieros de John Murphy</h3>
+            <div class="meta">03/01/2026</div>
+            <p>¿Qué voy a publicar?
+• Resúmenes simples de cada capítulo
+• Qué entendí
+• Qué no entendí
+• Cómo lo conecto o relaciono con Crypto</p>
+            <a class="cta-link" href="https://x.com/mauriciobezamat/status/2007604119872340125?s=20" target="_blank" rel="noopener">Ver en X →</a>
+            <div class="tag">
+              <span>X · Thread</span><span>X01</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Idea / Hilo en X</h3>
+            <div class="meta">Fecha · Tema</div>
+            <p>Resumen corto del hilo.</p>
+            <a class="cta-link" href="https://x.com/" target="_blank" rel="noopener">Ver en X →</a>
+            <div class="tag">
+              <span>X · Thread</span><span>X02</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Idea / Hilo en X</h3>
+            <div class="meta">Fecha · Tema</div>
+            <p>Resumen corto del hilo.</p>
+            <a class="cta-link" href="https://x.com/" target="_blank" rel="noopener">Ver en X →</a>
+            <div class="tag">
+              <span>X · Thread</span><span>X03</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+  <div class="container">
+    <h2>Contacto</h2>
+    <p class="subtitle">
+      Si quieres colaborar, conversar o hacer una pregunta, aquí están mis canales.
+    </p>
+
+    <div class="contact-grid">
+      <!-- Card: canales -->
+      <div class="contact-card">
+        <h3>Escríbeme</h3>
+        <p class="contact-text">
+          Para colaboraciones, incluye contexto y objetivo. Respondo lo antes posible.
+        </p>
+
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:bezamatmauricio@gmail.com">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">bezamatmauricio@gmail.com</span>
+          </a>
+
+          <a class="contact-item" href="https://www.instagram.com/mauribezamat" target="_blank" rel="noopener">
+            <span class="contact-label">Instagram</span>
+            <span class="contact-value">@mauribezamat</span>
+          </a>
+
+          <a class="contact-item" href="https://x.com/" target="_blank" rel="noopener">
+            <span class="contact-label">X</span>
+            <span class="contact-value">@mauribezamat</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card: mensaje rápido (Google Forms) -->
+      <div class="contact-card">
+        <h3>Mensaje rápido</h3>
+        <p class="contact-text">
+          Te toma 30 segundos. Se abre un formulario seguro de Google.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn primary" href="https://forms.gle/wegJwg4RJyeNp5kJ9" target="_blank" rel="noopener">
+            Enviar mensaje
+          </a>
+
+          <a class="btn secondary" href="mailto:bezamatmauricio@gmail.com?subject=Contacto%20desde%20mauriciobezamat.com">
+            Prefiero email
+          </a>
+        </div>
+
+        <p class="contact-note">
+          *Si es una propuesta, agrega: objetivo, plazo y enlace de referencia.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Mauricio Bezamat — Crypto Insights & Personal Growth
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
