@@ -1,0 +1,47 @@
+{
+  "name": "Daily note to inbox (no publishing)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Daily note webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "daily-note",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "to-file",
+      "name": "Build note file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0],
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || {};\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(b.date || '')) throw new Error('date must be YYYY-MM-DD');\nif (!['markets','crypto-defi','guides-data','log'].includes(b.category)) throw new Error('unknown category');\nconst note = {};\nfor (const k of ['date','category','title','sources','takeaways','lesson','session']) if (b[k] !== undefined) note[k] = b[k];\nconst fileName = `${b.date}-${b.category}-${Date.now()}.json`;\nreturn [{ json: { fileName }, binary: { data: await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(note, null, 2)), fileName, 'application/json') } }];"
+      }
+    },
+    {
+      "id": "write",
+      "name": "Write to inbox",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [480, 0],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=C:/CHANGE-ME/workspace/inbox/{{ $json.fileName }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Daily note webhook": { "main": [[{ "node": "Build note file", "type": "main", "index": 0 }]] },
+    "Build note file": { "main": [[{ "node": "Write to inbox", "type": "main", "index": 0 }]] }
+  },
+  "settings": {}
+}

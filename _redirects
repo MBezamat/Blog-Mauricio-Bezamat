@@ -1,0 +1,2 @@
+# Netlify: defence in depth in case the folder is ever uploaded by drag-and-drop.
+/workspace/*   /index.html   404!

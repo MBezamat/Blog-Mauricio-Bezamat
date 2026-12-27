@@ -1,0 +1,5 @@
+# Private notes and unapproved drafts. This repository is PUBLIC: never commit them.
+workspace/
+.env
+*.tmp
+__pycache__/

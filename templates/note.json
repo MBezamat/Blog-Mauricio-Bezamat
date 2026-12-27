@@ -1,0 +1,8 @@
+{
+  "date": "YYYY-MM-DD",
+  "category": "markets",
+  "title": "",
+  "sources": [{ "url": "", "date": "YYYY-MM-DD" }],
+  "takeaways": ["", "", ""],
+  "lesson": ""
+}
