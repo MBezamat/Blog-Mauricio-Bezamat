@@ -5,7 +5,7 @@
   <title>Mauricio Bezamat — Crypto Insights & Personal Growth</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Mauricio Bezamat. Crypto, DeFi y crecimiento personal. Artículos y hilos desde la experiencia real." />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="Logo.png" />
 
   <style>
     /* ---------- CONTACTO ---------- */
@@ -647,6 +647,30 @@
   font-size: .85rem;
 }
 
+/* ---------- PUBLICACIONES ---------- */
+.filters{ display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.5rem; }
+.filters button{
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  color: var(--muted);
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(212,175,55,.25);
+  border-radius: 999px;
+  padding: .4rem .85rem;
+}
+.filters button[aria-pressed="true"]{ color: var(--gold); border-color: var(--gold); }
+.labels{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.label{
+  font-size: .72rem;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  padding: .15rem .55rem;
+}
+.label.ok{ color: var(--gold); border-color: var(--border); }
+.card p.pre{ white-space: pre-line; }
+.empty{ color: var(--muted); grid-column: 1 / -1; margin: 0; }
   </style>
 </head>
 
@@ -655,7 +679,7 @@
     <div class="nav">
       <div class="brand">Mauricio <span>Bezamat</span></div>
       <ul>
-        <li><a href="#articulos">Artículos</a></li>
+        <li><a href="#articulos">Publicaciones</a></li>
         <li><a href="#hilos">X</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
@@ -669,7 +693,7 @@
     <!-- BLOQUE SUPERIOR: Marca + Nota -->
     <div class="hero-top">
       <div class="logo-wrap">
-        <img class="logo-img" src="logo.png" alt="Mauricio Bezamat — Logo" />
+        <img class="logo-img" src="Logo.png" alt="Mauricio Bezamat — Logo" />
       </div>
 
       <div class="pill">Crypto · DeFi · Personal Growth</div>
@@ -694,10 +718,9 @@
 
 
       <div class="cta">
-        <a class="btn primary" href="#articulos">Leer artículos</a>
+        <a class="btn primary" href="#articulos">Leer publicaciones</a>
         <a class="btn secondary" href="#hilos">Ver hilos en X</a>
       </div>
-    </div>
   </div>
 </section>
 
@@ -738,50 +761,28 @@
       </div>
     </section>
 
-    <!-- ÚLTIMOS ARTÍCULOS -->
+    <!-- PUBLICACIONES (se generan desde data/posts.json) -->
     <section id="articulos">
       <div class="container">
-        <h2>Últimos artículos</h2>
+        <h2>Publicaciones</h2>
         <p class="subtitle">
-          Textos largos y ordenados. Para publicar: duplica una tarjeta y cambia título/resumen/fecha/link.
+          Notas de apertura de mercado, Crypto & DeFi, guías y datos, y bitácora personal.
+          Nada de esto es consejo financiero.
         </p>
 
-        <div class="grid">
-          <article class="card">
-            <h3>Por qué abri este blog</h3>
-            <div class="meta">03/01/2026 · Categoría</div>
-            <p>Este blog no va a tener predicciones perfectas ni “señales”. Va a tener errores documentados, decisiones explicadas y aprendizajes reales.</p>
-            <a class="cta-link" href="articulos/por-que-abri-este-blog.html">Leer →</a>
-            <div class="tag">
-              <span>Artículo</span><span>A01</span>
-            </div>
-          </article>
-
-         <article class="card">
-  <h3>Capítulo 1: ¿Qué es el análisis técnico?</h3>
-  <div class="meta">Libro · Análisis Técnico</div>
-  <p>
-    Primeros conceptos del análisis técnico y por qué decidí empezar a estudiarlo
-    y documentar el proceso.
-  </p>
-  <a class="cta-link" href="articulos/capitulo-1-analisis-tecnico.html">Leer →</a>
-  <div class="tag">
-    <span>Libro</span><span>01</span>
-  </div>
-</article>
-
-
-          <article class="card">
-            <h3>Título del artículo</h3>
-            <div class="meta">Fecha · Categoría</div>
-            <p>Resumen corto (2–3 líneas). Esta sección será tu biblioteca.</p>
-            <a class="cta-link" href="#">Leer →</a>
-            <div class="tag">
-              <span>Artículo</span><span>A03</span>
-            </div>
-          </article>
-          
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría">
+          <button type="button" data-category="all" aria-pressed="true">Todo</button>
+          <button type="button" data-category="markets" aria-pressed="false">Markets & Trading</button>
+          <button type="button" data-category="crypto-defi" aria-pressed="false">Crypto & DeFi</button>
+          <button type="button" data-category="guides-data" aria-pressed="false">Guides & Data</button>
+          <button type="button" data-category="log" aria-pressed="false">Log</button>
         </div>
+
+        <div class="grid" id="posts" aria-live="polite"></div>
+        <noscript>
+          <p><a class="cta-link" href="articulos/por-que-abri-este-blog.html">Por qué abrí este blog →</a></p>
+          <p><a class="cta-link" href="articulos/capitulo-1-analisis-tecnico.html">Capítulo 1: ¿Qué es el análisis técnico? →</a></p>
+        </noscript>
       </div>
     </section>
 
@@ -790,44 +791,10 @@
       <div class="container">
         <h2>Hilos en X</h2>
         <p class="subtitle">
-          Hilos donde comparto ideas y aprendizajes. 
+          Hilos donde comparto ideas y aprendizajes.
         </p>
 
-        <div class="grid">
-          <article class="card">
-            <h3>Análisis técnico de los mercados financieros de John Murphy</h3>
-            <div class="meta">03/01/2026</div>
-            <p>¿Qué voy a publicar?
-• Resúmenes simples de cada capítulo
-• Qué entendí
-• Qué no entendí
-• Cómo lo conecto o relaciono con Crypto</p>
-            <a class="cta-link" href="https://x.com/mauriciobezamat/status/2007604119872340125?s=20" target="_blank" rel="noopener">Ver en X →</a>
-            <div class="tag">
-              <span>X · Thread</span><span>X01</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3>Idea / Hilo en X</h3>
-            <div class="meta">Fecha · Tema</div>
-            <p>Resumen corto del hilo.</p>
-            <a class="cta-link" href="https://x.com/" target="_blank" rel="noopener">Ver en X →</a>
-            <div class="tag">
-              <span>X · Thread</span><span>X02</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3>Idea / Hilo en X</h3>
-            <div class="meta">Fecha · Tema</div>
-            <p>Resumen corto del hilo.</p>
-            <a class="cta-link" href="https://x.com/" target="_blank" rel="noopener">Ver en X →</a>
-            <div class="tag">
-              <span>X · Thread</span><span>X03</span>
-            </div>
-          </article>
-        </div>
+        <div class="grid" id="threads"></div>
       </div>
     </section>
 
@@ -858,7 +825,7 @@
             <span class="contact-value">@mauribezamat</span>
           </a>
 
-          <a class="contact-item" href="https://x.com/" target="_blank" rel="noopener">
+          <a class="contact-item" href="https://x.com/mauribezamat" target="_blank" rel="noopener">
             <span class="contact-label">X</span>
             <span class="contact-value">@mauribezamat</span>
           </a>
@@ -900,5 +867,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  <script src="assets/posts.js"></script>
 </body>
 </html>

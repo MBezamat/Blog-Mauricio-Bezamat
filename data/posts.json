@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "posts": [
+    {
+      "id": "por-que-abri-este-blog",
+      "kind": "article",
+      "category": "log",
+      "date": "2026-01-03",
+      "title": "Por qué abrí este blog",
+      "summary": "Este blog no va a tener predicciones perfectas ni “señales”. Va a tener errores documentados, decisiones explicadas y aprendizajes reales.",
+      "url": "articulos/por-que-abri-este-blog.html",
+      "assisted": false,
+      "verification": "personal",
+      "sources": []
+    },
+    {
+      "id": "capitulo-1-analisis-tecnico",
+      "kind": "book",
+      "category": "markets",
+      "date": null,
+      "title": "Capítulo 1: ¿Qué es el análisis técnico?",
+      "summary": "Primeros conceptos del análisis técnico y por qué decidí empezar a estudiarlo y documentar el proceso.",
+      "url": "articulos/capitulo-1-analisis-tecnico.html",
+      "assisted": false,
+      "verification": "personal",
+      "sources": []
+    },
+    {
+      "id": "hilo-analisis-tecnico-murphy",
+      "kind": "thread",
+      "category": "markets",
+      "date": "2026-01-03",
+      "title": "Análisis técnico de los mercados financieros de John Murphy",
+      "summary": "¿Qué voy a publicar?\n• Resúmenes simples de cada capítulo\n• Qué entendí\n• Qué no entendí\n• Cómo lo conecto o relaciono con Crypto",
+      "url": "https://x.com/mauriciobezamat/status/2007604119872340125?s=20",
+      "assisted": false,
+      "verification": "personal",
+      "sources": []
+    }
+  ]
+}
